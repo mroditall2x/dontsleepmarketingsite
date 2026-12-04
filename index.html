@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="DontSleepMarketing: hype video, social media management and motion websites for Houston restaurants and local brands.">
+<meta name="description" content="DontSleepMarketing: promotional campaigns and recaps, social media management and motion websites for Houston restaurants and local brands.">
 <title>DontSleepMarketing</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DontSleepMarketing">
 <meta property="og:title" content="DontSleepMarketing">
-<meta property="og:description" content="Hype video, social media management and motion websites for Houston restaurants and local brands.">
+<meta property="og:description" content="Promotional campaigns and recaps, social media management and motion websites for Houston restaurants and local brands.">
 <meta property="og:url" content="https://dontsleepmarketing.netlify.app/">
 <meta property="og:image" content="https://dontsleepmarketing.netlify.app/media/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -206,6 +206,9 @@ select.st { font: inherit; font-size: 14px; background: var(--void); color: var(
 .site h4 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; color: var(--bone); font-size: 30px; line-height: 1; margin: 0; }
 .site p { margin: 0; font-size: 15px; }
 .site:first-child h4 { color: var(--iris-hot); }
+.site-link { text-decoration: none; color: inherit; transition: background .2s; }
+.site-link:hover, .site-link:focus-visible { background: rgba(20,18,34,.95); }
+.site-link .view { font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--iris); margin-top: 4px; }
 .case.feature .client { font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); }
 @media (prefers-reduced-motion: reduce) { .rv, .rv.pre { opacity: 1; transform: none; transition: none; } .b0 .cue i { animation: none; } }
 </style>
@@ -234,7 +237,7 @@ select.st { font: inherit; font-size: 14px; background: var(--void); color: var(
   <section class="band" id="services"><div class="wrap">
     <div class="sec-head rv"><span class="mono">What we do</span><h2>Built to stop the scroll</h2><p>Content, motion and websites for Houston restaurants and local brands. Everything shot, cut and coded to make people look twice.</p></div>
     <div class="services rv">
-      <div class="svc"><h3>Hype video</h3><p>Short-form promos and event recaps cut on the beat, with motion type, flash hits and original music.</p><ul><li>Reels</li><li>TikTok</li><li>Event recaps</li></ul></div>
+      <div class="svc"><h3>Promotional Campaigns &amp; Recaps</h3><p>Short-form promos and event recaps cut on the beat, with motion type, flash hits and original music.</p><ul><li>Reels</li><li>TikTok</li><li>Event recaps</li></ul></div>
       <div class="svc"><h3>Social management</h3><p>Content calendars, posting, captions and community, run by someone who has been doing this since 2018.</p><ul><li>Calendars</li><li>Captions</li><li>Analytics</li></ul></div>
       <div class="svc"><h3>Motion websites</h3><p>Animated sites with menus, booking calendars, pickup ordering and an owner dashboard where every lead lands.</p><ul><li>Booking</li><li>Online orders</li><li>Lead dashboard</li></ul></div>
       <div class="svc"><h3>Launch kits</h3><p>Opening a spot or dropping a new item? Logo animation, promo video, posts and a landing page in one push.</p><ul><li>Openings</li><li>Menu drops</li><li>Pop-ups</li></ul></div>
@@ -293,7 +296,7 @@ select.st { font: inherit; font-size: 14px; background: var(--void); color: var(
           <div class="facts" style="align-self:start"><span><b>Booking</b> calendars</span><span><b>Pickup</b> ordering</span><span><b>AI</b> chat host</span><span><b>Live</b> reviews</span><span><b>Owner</b> dashboard</span></div>
         </div>
         <div class="sites">
-          <div class="site"><span class="kind">Client redesign</span><h4>Southern Belle's Eatery</h4><p>A full redesign of the site I built for a Houston soul food kitchen and food truck: bold black-and-gold look, menu, truck hours and locations, a catering quote form, book-the-truck requests, and live customer reviews in place of preset quotes. Four homepage directions, plus catering and policies pages.</p></div>
+          <a class="site site-link" href="/demos/southern-belle/" target="_blank" rel="noopener" aria-label="View the Southern Belle's Eatery redesign demo"><span class="kind">Client redesign</span><h4>Southern Belle's Eatery</h4><p>A full redesign of the site I built for a Houston soul food kitchen and food truck: bold black-and-gold look, menu, truck hours and locations, a catering quote form, book-the-truck requests, and live customer reviews in place of preset quotes. Four homepage directions, plus catering and policies pages.</p><span class="view">View the demo &rarr;</span></a>
           <div class="site"><span class="kind">Demo</span><h4>The Hit Soul Food</h4><p>Red, black and yellow soul food demo with this week's specials, a build-a-plate pickup order with a live receipt, table booking and catering.</p></div>
           <div class="site"><span class="kind">Demo</span><h4>GILT Burger Bar</h4><p>Late-night burger bar demo with griddle sparks in the hero, a tabbed menu, a booking calendar and a chat host that captures callback leads.</p></div>
         </div>
@@ -320,7 +323,10 @@ select.st { font: inherit; font-size: 14px; background: var(--void); color: var(
           <div class="field"><label for="l-name">Your name</label><input id="l-name" name="name" autocomplete="name" placeholder="Tasha Reed"></div>
           <div class="field"><label for="l-biz">Business</label><input id="l-biz" name="business" autocomplete="organization" placeholder="Your restaurant or brand"></div>
         </div>
-        <div class="field"><label for="l-contact">Phone or email</label><input id="l-contact" name="contact" autocomplete="email" placeholder="(713) 555-0123 or you@email.com"></div>
+        <div class="row2">
+          <div class="field"><label for="l-phone">Phone</label><input id="l-phone" name="phone" type="tel" autocomplete="tel" placeholder="(713) 555-0123"></div>
+          <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
+        </div>
         <fieldset class="field"><legend>What do you need?</legend><div class="chips" id="needs"></div></fieldset>
         <div class="field"><label for="l-msg">Anything else (optional)</label><textarea id="l-msg" name="message" rows="3" placeholder="Opening date, ideas, links to your page..."></textarea></div>
         <p class="err" id="l-err" role="alert"></p>
@@ -512,28 +518,29 @@ async function saveLead(entry) {
       await ref.set({ items: [...cur, entry] }); return 'live'; } catch (e) { if (e && e.code === 'invalid_argument') writeLive = false; } }
   // outside Claude (e.g. Netlify): send to the host's form inbox
   if (!window.claude && location.protocol.startsWith('http')) { try {
-    const body = new URLSearchParams({ 'form-name': 'project', name: entry.name, business: entry.biz, contact: entry.contact, needs: entry.needs.join(', '), message: entry.msg });
+    const body = new URLSearchParams({ 'form-name': 'project', name: entry.name, business: entry.biz, phone: entry.phone, email: entry.email, needs: entry.needs.join(', '), message: entry.msg });
     const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() }); if (r.ok) return 'live'; } catch {} }
   local.write([...local.read(), entry]); return 'local';
 }
-const NEEDS = ['Hype video', 'Social management', 'Website', 'Launch kit', 'Not sure yet'];
-let needs = new Set(['Hype video']);
+const NEEDS = ['Promotional campaigns & recaps', 'Social management', 'Website', 'Launch kit', 'Not sure yet'];
+let needs = new Set(['Promotional campaigns & recaps']);
 const chipsEl = document.getElementById('needs');
 const drawChips = () => chipsEl.replaceChildren(...NEEDS.map(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = n;
   b.setAttribute('aria-pressed', needs.has(n)); b.onclick = () => { needs.has(n) ? needs.delete(n) : needs.add(n); drawChips(); }; return b; }));
 drawChips();
 document.getElementById('lead-form').addEventListener('submit', async (e) => {
   e.preventDefault(); const err = document.getElementById('l-err');
-  const name = document.getElementById('l-name').value.trim(), biz = document.getElementById('l-biz').value.trim(), contact = document.getElementById('l-contact').value.trim();
+  const name = document.getElementById('l-name').value.trim(), biz = document.getElementById('l-biz').value.trim(), phone = document.getElementById('l-phone').value.trim(), email = document.getElementById('l-email').value.trim(), contact = phone + ' · ' + email;
   if (!name) { err.textContent = 'Add your name.'; return; }
-  if (!/@/.test(contact) && contact.replace(/\D/g, '').length < 10) { err.textContent = 'Add a 10-digit phone number or an email address.'; return; }
+  if (phone.replace(/\D/g, '').length < 10) { err.textContent = 'Add a 10-digit phone number.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Add a valid email address.'; return; }
   err.textContent = ''; const go = document.getElementById('l-go'); go.disabled = true; go.textContent = 'Sending...';
-  const entry = { id: Math.random().toString(36).slice(2, 8).toUpperCase(), name: name.slice(0, 80), biz: biz.slice(0, 80), contact: contact.slice(0, 80), needs: [...needs],
+  const entry = { id: Math.random().toString(36).slice(2, 8).toUpperCase(), name: name.slice(0, 80), biz: biz.slice(0, 80), contact: contact.slice(0, 120), phone: phone.slice(0, 40), email: email.slice(0, 80), needs: [...needs],
     msg: document.getElementById('l-msg').value.trim().slice(0, 600), status: 'new', created: new Date().toISOString() };
   const where = await saveLead(entry);
   const box = document.getElementById('lead-box'), d = document.createElement('div'); d.className = 'done';
   const h = document.createElement('h3'); h.textContent = "You're awake."; const p = document.createElement('p'); p.style.margin = 0;
-  p.textContent = `Got it, ${name.split(' ')[0]}. Expect a reply within a day at ${contact}.`;
+  p.textContent = `Got it, ${name.split(' ')[0]}. Expect a reply within a day at ${email}.`;
   const s = document.createElement('p'); s.className = 'src'; s.style.margin = 0; s.textContent = where === 'live' ? 'Sent to the inbox.' : 'Preview mode: saved on this device only.';
   d.append(h, p, s); box.replaceChildren(d);
 });
