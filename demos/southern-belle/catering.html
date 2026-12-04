@@ -136,7 +136,7 @@
         
       
      seven-one-global-animations" tabindex="-1" data-animation-state="booted">
-<div id="dsm-demo-bar" style="position:sticky;top:0;z-index:100000;background:#0b0d17;color:#f2ece2;font:500 13px/1.4 system-ui,-apple-system,sans-serif;padding:9px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;align-items:center;text-align:center"><span>Case study &middot; live site designed by <b>DontSleepMarketing</b> for Southern Belle's Eatery</span><a href="/#work" style="color:#7aa2ff;font-weight:700;text-decoration:none">&larr; Back to DontSleepMarketing</a></div>
+<div id="dsm-demo-bar" style="position:sticky;top:0;z-index:100000;background:#0b0d17;color:#f2ece2;font:500 13px/1.4 system-ui,-apple-system,sans-serif;padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;align-items:center;text-align:center"><span>Case study by <b>DontSleepMarketing</b></span><a href="/#work" style="color:#7aa2ff;font-weight:700;text-decoration:none">&larr; Back to DontSleepMarketing</a></div>
     <div id="siteWrapper" class="clearfix site-wrapper">
       
         
@@ -2542,4 +2542,77 @@ document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e =>
   f.replaceWith(box);
 }));
 </script>
+<style id="sb-mnav-css">
+.sb-burger{display:none}
+@media (max-width:767px){
+  .sb-mnav-hide{display:none!important}
+  .sb-mnav-nav{flex-wrap:nowrap!important}
+  .sb-burger{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:48px;height:48px;margin-left:auto;padding:0;background:none;border:0;color:#FFFFFF;cursor:pointer;-webkit-tap-highlight-color:transparent}
+}
+.sb-burger span,.sb-burger span::before,.sb-burger span::after{display:block;width:28px;height:3px;border-radius:2px;background:currentColor;position:relative}
+.sb-burger span::before,.sb-burger span::after{content:"";position:absolute;left:0}
+.sb-burger span::before{top:-9px}
+.sb-burger span::after{top:9px}
+.sb-scrim{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.sb-scrim.open{opacity:1;pointer-events:auto}
+.sb-drawer{position:fixed;top:0;right:0;z-index:2147483001;box-sizing:border-box;width:min(82vw,340px);height:100%;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;padding:16px 28px 32px;background:#0E0E0E;color:#FFFFFF;box-shadow:-8px 0 30px rgba(0,0,0,.45);transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+.sb-drawer.open{transform:none;visibility:visible;transition:transform .3s ease}
+.sb-drawer .sb-close{align-self:flex-end;width:48px;height:48px;margin-bottom:8px;padding:0;background:none;border:0;color:#FFFFFF;font-size:40px;line-height:1;cursor:pointer}
+.sb-drawer a.sb-dl{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);color:#FFFFFF;text-decoration:none;font-family:'Anton','Arial Narrow','Roboto Condensed',Impact,sans-serif;font-size:28px;line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+.sb-drawer a.sb-dl:hover,.sb-drawer a.sb-dl[aria-current=page]{color:#FFC72C}
+.sb-drawer a.sb-cta{display:block;margin-top:28px;padding:15px;border-radius:6px;background:#D7261E;color:#FFFFFF;text-align:center;text-decoration:none;font-weight:700;text-transform:uppercase}
+@media (min-width:768px){.sb-drawer,.sb-scrim{display:none!important}}
+@media (prefers-reduced-motion:reduce){.sb-drawer,.sb-scrim{transition:none!important}}
+</style>
+<script>
+(function () {
+  function init() {
+    var nav = document.querySelector('main header nav[aria-label="Main"]');
+    if (!nav || nav.getAttribute('data-sb-mnav')) return;
+    var brand = nav.firstElementChild, links = brand && brand.children[1];
+    if (!links) return;
+    nav.setAttribute('data-sb-mnav', '1');
+    nav.classList.add('sb-mnav-nav');
+    var cta = [].filter.call(nav.children, function (e) { return e.tagName === 'A'; })[0];
+    links.classList.add('sb-mnav-hide');
+    if (cta) cta.classList.add('sb-mnav-hide');
+
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'sb-burger';
+    btn.setAttribute('aria-label', 'Open menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'sb-drawer');
+    btn.innerHTML = '<span aria-hidden="true"></span>';
+    nav.appendChild(btn);
+
+    var scrim = document.createElement('div'); scrim.className = 'sb-scrim';
+    var drawer = document.createElement('nav');
+    drawer.id = 'sb-drawer'; drawer.className = 'sb-drawer'; drawer.setAttribute('aria-label', 'Menu');
+    var close = document.createElement('button');
+    close.type = 'button'; close.className = 'sb-close'; close.setAttribute('aria-label', 'Close menu'); close.innerHTML = '&times;';
+    drawer.appendChild(close);
+    [].forEach.call(links.querySelectorAll('a'), function (a) {
+      var d = document.createElement('a'); d.className = 'sb-dl'; d.href = a.getAttribute('href'); d.textContent = a.textContent.trim();
+      if (a.getAttribute('aria-current')) d.setAttribute('aria-current', a.getAttribute('aria-current'));
+      drawer.appendChild(d);
+    });
+    if (cta) { var c = document.createElement('a'); c.className = 'sb-cta'; c.href = cta.getAttribute('href'); c.textContent = cta.textContent.trim(); drawer.appendChild(c); }
+    document.body.appendChild(scrim); document.body.appendChild(drawer);
+
+    var lastScroll = '';
+    function setOpen(open) {
+      drawer.classList.toggle('open', open); scrim.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { lastScroll = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; close.focus(); }
+      else { document.documentElement.style.overflow = lastScroll; }
+    }
+    btn.addEventListener('click', function () { setOpen(true); });
+    close.addEventListener('click', function () { setOpen(false); btn.focus(); });
+    scrim.addEventListener('click', function () { setOpen(false); });
+    drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) { setOpen(false); btn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 768 && drawer.classList.contains('open')) setOpen(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
 </body></html>
